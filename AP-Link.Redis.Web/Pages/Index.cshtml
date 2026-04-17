@@ -1,0 +1,38 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Dołącz do czatu";
+}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: calc(100vh - 56px);">
+    <div class="card shadow" style="width: 420px;">
+        <div class="card-body p-4">
+            <h4 class="card-title mb-1 fw-bold">Dołącz do pokoju</h4>
+            <p class="text-muted small mb-4">Redis Pub/Sub · Streams · TTL</p>
+
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Twoje imię</label>
+                    <input type="text" name="username" class="form-control form-control-lg"
+                           placeholder="np. Adam" required maxlength="32"
+                           value="@Model.Username" />
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Pokój</label>
+                    <input type="text" name="roomId" class="form-control form-control-lg"
+                           placeholder="np. general" required maxlength="32"
+                           value="@Model.RoomId" />
+                    <div class="form-text">Wpisz nazwę pokoju lub dołącz do istniejącego.</div>
+                </div>
+                <button type="submit" class="btn btn-dark w-100 btn-lg">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Dołącz
+                </button>
+            </form>
+
+            @if (!string.IsNullOrEmpty(Model.Error))
+            {
+                <div class="alert alert-danger mt-3 mb-0">@Model.Error</div>
+            }
+        </div>
+    </div>
+</div>

@@ -7,4 +7,13 @@
     <RootNamespace>AP_Link.Redis</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AP-Link.Redis.Application\AP-Link.Redis.Application.csproj" />
+    <ProjectReference Include="..\AP-Link.Redis.Infrastructure\AP-Link.Redis.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>
